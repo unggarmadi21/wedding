@@ -5,8 +5,8 @@
 Usage
 
 ```bash
-git clone https://github.com/danixsofyan/wedding-invitation
-cd wedding-invitation
+git clone https://github.com/unggarmadi21/wedding
+cd wedding
 ```
 
 ## Setup Laravel Packages and Migrations
