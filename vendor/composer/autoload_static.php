@@ -868,6 +868,7 @@ class ComposerStaticInita168709aa1acac2cbc402895d564405c
         'App\\Http\\Controllers\\HomeController' => __DIR__ . '/../..' . '/app/Http/Controllers/HomeController.php',
         'App\\Livewire\\CreateWish' => __DIR__ . '/../..' . '/app/Livewire/CreateWish.php',
         'App\\Livewire\\ListWish' => __DIR__ . '/../..' . '/app/Livewire/ListWish.php',
+        'App\\Livewire\\MusicPlayer' => __DIR__ . '/../..' . '/app/Livewire/MusicPlayer.php',
         'App\\Models\\Bank' => __DIR__ . '/../..' . '/app/Models/Bank.php',
         'App\\Models\\Bride' => __DIR__ . '/../..' . '/app/Models/Bride.php',
         'App\\Models\\Detail' => __DIR__ . '/../..' . '/app/Models/Detail.php',

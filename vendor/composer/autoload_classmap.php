@@ -62,6 +62,7 @@ return array(
     'App\\Http\\Controllers\\HomeController' => $baseDir . '/app/Http/Controllers/HomeController.php',
     'App\\Livewire\\CreateWish' => $baseDir . '/app/Livewire/CreateWish.php',
     'App\\Livewire\\ListWish' => $baseDir . '/app/Livewire/ListWish.php',
+    'App\\Livewire\\MusicPlayer' => $baseDir . '/app/Livewire/MusicPlayer.php',
     'App\\Models\\Bank' => $baseDir . '/app/Models/Bank.php',
     'App\\Models\\Bride' => $baseDir . '/app/Models/Bride.php',
     'App\\Models\\Detail' => $baseDir . '/app/Models/Detail.php',

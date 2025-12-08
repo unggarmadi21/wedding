@@ -1,9 +1,9 @@
-version: '3.8'
-
 services:
   app:
     build: .
-    image: wedding-invitation-app
+    image: wedding_app
+    restart: unless-stopped
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8081"]
     volumes:
       - ./:/var/www/html
     working_dir: /var/www/html
@@ -12,16 +12,16 @@ services:
     depends_on:
       - db
     ports:
-      - "8000:8000"
+      - "8081:8081"
 
   db:
     image: mysql:8.0
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: wedding_invitation
+      MYSQL_DATABASE: wedding
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - dbdata:/var/lib/mysql
 
