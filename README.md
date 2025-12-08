@@ -128,3 +128,11 @@ Your application is now ready to be accessed. Open a browser and visit:
 Your Laravel project is now running in an isolated and consistent Docker environment!
 
 **Tip:** To see all running containers, you can use the `docker ps` or `sail ps` commands.
+
+### Demo
+
+[vokoscreenNG-2025-12-07_21-07-30.webm](https://github.com/user-attachments/assets/82b83c6e-261f-4bff-9355-2f25e76d3cbe)
+
+
+
+
