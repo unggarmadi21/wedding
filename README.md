@@ -131,8 +131,4 @@ Your Laravel project is now running in an isolated and consistent Docker environ
 
 ### Demo
 
-[vokoscreenNG-2025-12-07_21-07-30.webm](https://github.com/user-attachments/assets/82b83c6e-261f-4bff-9355-2f25e76d3cbe)
-
-
-
-
+https://github.com/user-attachments/assets/73939381-7d9b-45fa-b0cf-16ef8b3505b0
