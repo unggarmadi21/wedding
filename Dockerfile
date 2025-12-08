@@ -23,4 +23,8 @@ WORKDIR /var/www/html
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
-CMD ["php", "-v"]
+EXPOSE 8081
+
+# Use the built-in PHP server for simple container-based deployment.
+# For a production setup consider using php-fpm + nginx or a process manager.
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8081"]

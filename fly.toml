@@ -1,0 +1,29 @@
+# fly.toml - template for Fly.io
+# Replace `app` with your Fly app name or run `flyctl launch` to generate.
+app = "wedding"
+
+[build]
+  image = ""
+
+[env]
+  # Set env vars in fly with `flyctl secrets set KEY=value`
+  # e.g. APP_KEY, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+  APP_ENV = "production"
+  APP_DEBUG = "false"
+
+[[services]]
+  internal_port = 8081
+  protocol = "tcp"
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    port = 443
+
+  [[services.tcp_checks]]
+    interval = 10000
+    timeout = 2000
+    grace_period = "10s"
+    restart_limit = 0
