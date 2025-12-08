@@ -31,74 +31,75 @@ php artisan storage:link
 ```
 ### On Dokcker
 
-Berikut adalah langkah-langkah untuk menyiapkan dan menjalankan proyek Laravel yang sudah ada dengan Docker/Sail.
+Here are the steps to set up and run an existing Laravel project with Docker/Sail.
 
-## 🛠️ Langkah-Langkah Menjalankan Proyek Laravel dengan Docker (Sail)
+## 🛠️ Steps to Run a Laravel Project with Docker (Sail)
 
-Pastikan Anda sudah menginstal **Docker Desktop** (atau Docker Engine & Compose) sebelum memulai.
+Make sure you have Docker Desktop (or Docker Engine & Compose) installed before starting.
 
-### Langkah 1: Pindah ke Direktori Proyek
+### Step 1: Move to the Project Directory
 
-Akses folder proyek Laravel yang baru saja Anda *clone* di terminal Anda:
+Access the Laravel project folder you just cloned in your terminal:
 
 ```bash
-cd nama-folder-proyek-laravel
+cd laravel-project-folder-name
 ```
 
 -----
 
-### Langkah 2: Mengatur File Environment (`.env`)
+## Step 2: Set Up the Environment File (`.env`)
 
-Proyek yang di-*clone* biasanya tidak menyertakan file `.env` karena berisi kredensial sensitif.
+Cloned projects typically don't include a `.env` file because it contains sensitive credentials.
 
-1.  **Duplikat File:** Buat salinan dari file contoh (`.env.example`) menjadi file `.env`.
+1. **Duplicate File:** Create a copy of the example file (`.env.example`) into a `.env` file.
 
-    ```bash
-    cp .env.example .env
-    ```
+```bash
+cp .env.example .env
+```
 
-2.  **Konfigurasi Database:** Buka file `.env` yang baru dan pastikan konfigurasi database sudah sesuai dengan Sailor. Secara *default*, Sail akan menggunakan koneksi berikut:
+2. **Database Configuration:** Open the new `.env` file and ensure the database configuration matches Sailor. By default, Sail will use the following connection:
 
-    ```env
-    # Pastikan DB_HOST adalah 'mysql' (nama layanan di docker-compose.yml)
-    DB_CONNECTION=mysql
-    DB_HOST=mysql
-    DB_PORT=3306
-    DB_DATABASE=laravel
-    DB_USERNAME=sail
-    DB_PASSWORD=password
-    ```
+```env
+# Make sure DB_HOST is 'mysql' (the service name in docker-compose.yml)
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=sail
+DB_PASSWORD=password
+```
 
 -----
 
-### Langkah 3: Menjalankan Kontainer Docker (Sail)
+### Step 3: Running the Docker Container (Sail)
 
-Jalankan perintah berikut untuk mengunduh *image* yang dibutuhkan, membuat (build) kontainer, dan menjalankannya di latar belakang (*detached mode*):
+Run the following command to download the required image, build the container, and run it in the background (detached mode):
 
 ```bash
 ./vendor/bin/sail up -d
 ```
 
-  * Jika Anda telah membuat *alias* `sail` sebelumnya, Anda cukup menggunakan `sail up -d`.
-  * **Penting:** Perintah ini akan membutuhkan waktu di awal karena harus mengunduh *image* PHP, MySQL, dan Nginx.
+* If you have previously created a `sail` alias, you can simply use `sail up -d`.
+
+* **Important:** This command will take some time initially because it has to download the PHP, MySQL, and Nginx images.
 
 -----
 
-### Langkah 4: Instalasi Dependensi PHP (Composer)
+### Step 4: Installing PHP Dependencies (Composer)
 
-Karena Anda baru saja meng-*clone* proyek, folder `vendor` yang berisi semua dependensi PHP (yang diatur oleh Composer) kemungkinan besar belum ada. Anda harus menginstalnya **di dalam kontainer** agar sesuai dengan lingkungan PHP/Docker:
+Since you just cloned the project, the `vendor` folder containing all PHP dependencies (managed by Composer) likely doesn't exist yet. You'll need to install it **inside the container** to match the PHP/Docker environment:
 
 ```bash
 sail composer install
 ```
 
-  * Perintah ini akan membaca `composer.json` dan menginstal semua paket ke dalam folder `vendor` di lingkungan kontainer.
+* This command will read `composer.json` and install all packages into the `vendor` folder in the container environment.
 
 -----
 
-### Langkah 5: Generate Application Key
+### Step 5: Generate Application Key
 
-Setiap aplikasi Laravel membutuhkan kunci enkripsi unik (`APP_KEY`) yang tersimpan di file `.env`. Anda harus membuatnya:
+Every Laravel application requires a unique encryption key (`APP_KEY`) stored in the `.env` file. You'll need to create it:
 
 ```bash
 sail artisan key:generate
@@ -106,24 +107,24 @@ sail artisan key:generate
 
 -----
 
-### Langkah 6: Migrasi Database
+### Step 6: Database Migration
 
-Jalankan migrasi untuk membuat tabel-tabel database yang diperlukan. Pastikan layanan `mysql` di Docker sudah berjalan.
+Run migrations to create the necessary database tables. Make sure the `mysql` service in Docker is running.
 
 ```bash
 sail artisan migrate
 ```
 
-  * Jika Anda memiliki *seeders* untuk data awal, Anda dapat menambahkannya: `sail artisan db:seed`.
+* If you have seeders for initial data, you can add them: `sail artisan db:seed`.
 
 -----
 
-### Langkah 7: Akses Aplikasi
+### Step 7: Application Access
 
-Aplikasi Anda sekarang sudah siap diakses. Buka *browser* dan kunjungi:
+Your application is now ready to be accessed. Open a browser and visit:
 
-  * **http://localhost**
+* **http://localhost**
 
-Proyek Laravel Anda sekarang berjalan di dalam lingkungan Docker yang terisolasi dan konsisten\!
+Your Laravel project is now running in an isolated and consistent Docker environment!
 
-**Tip:** Untuk melihat semua kontainer yang berjalan, Anda bisa menggunakan perintah `docker ps` atau `sail ps`.
+**Tip:** To see all running containers, you can use the `docker ps` or `sail ps` commands.
